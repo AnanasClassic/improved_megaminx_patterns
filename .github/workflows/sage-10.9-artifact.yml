@@ -1,0 +1,34 @@
+name: SageMath 10.9 transport artifact
+
+on:
+  push:
+    branches:
+      - infra/sage-10.9-artifact
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stage-official-appimage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Download official SageMath 10.9 AppImage
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 5 --retry-delay 5 \
+            --output SageMath-10.9-x86_64.AppImage \
+            https://github.com/3-manifolds/sage_appimage/releases/download/v10.9.1/SageMath-10.9-x86_64.AppImage
+          echo '701062e15030bdb8b482fdfebb44c110b295fa2822ac97fcc90ed524f27ac741  SageMath-10.9-x86_64.AppImage' \
+            | sha256sum --check --strict
+          stat --format='bytes=%s' SageMath-10.9-x86_64.AppImage
+      - name: Upload unchanged binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: SageMath-10.9-x86_64-AppImage
+          path: SageMath-10.9-x86_64.AppImage
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
