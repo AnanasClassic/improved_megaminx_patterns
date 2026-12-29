@@ -16,45 +16,48 @@ interface, and Alpha Twizzle integration.
 
 | | Result |
 | --- | ---: |
-| Patterns improved | **230 / 334 (68.9%)** |
-| Patterns tied | 78 / 334 (23.4%) |
-| Patterns not improved | 26 / 334 (7.8%) |
-| Total catalogue length | **10,250 → 8,200 BTM** |
-| Net moves saved | **2,050 BTM (20.0%)** |
+| Patterns improved | **231 / 334 (69.2%)** |
+| Patterns tied | 80 / 334 (24.0%) |
+| Patterns not improved | 23 / 334 (6.9%) |
+| Total catalogue length | **10,250 → 8,138 BTM** |
+| Net moves saved | **2,112 BTM (20.6%)** |
 | Median saving among improved patterns | **7 BTM** |
-| Average saving among improved patterns | **9.5 BTM** |
+| Average saving among improved patterns | **9.6 BTM** |
 
-The 230 shorter algorithms save 2,183 moves. The 26 longer algorithms add
-133 moves, bringing the net saving to 2,050 moves across the catalogue.
+The 231 shorter algorithms save 2,218 moves. The 23 longer algorithms add
+106 moves, bringing the net saving to 2,112 moves across the catalogue.
 
 ### Improvement histogram
 
-The table groups the 230 improvements by the number of BTM moves saved.
+The table groups the 231 improvements by the number of BTM moves saved.
 
 ```text
 Moves saved   Patterns
- 1–2          ██████████               29
- 3–5          ██████████████████       54
- 6–10         ████████████████████████ 72
-11–20         ████████████████         49
-21+           █████████                26
+ 1–2          █████████                30
+ 3–5          ███████████████          49
+ 6–10         ████████████████████████ 77
+11–20         ███████████████          47
+21+           █████████                28
 ```
 
 ### Highlights
 
-- **12 Chessboards** (`A840.07`) drops from **69 to 34 BTM**. It shares the
-  largest saving of 35 moves with **4 Propellers** (`N500.03` and `N500.04`),
-  which drops from **58 to 23 BTM**.
+- [**Superflip**](https://ananasclassic.github.io/improved_megaminx_patterns/?pattern=U300.01)
+  (`U300.01`) drops from **49 to 42 BTM**. All 30 edges flip in place and all
+  corners stay solved. The separate face-turn solution uses 47 FTM.
+- **4 Propellers** (`N500.03` and `N500.04`) drops from **58 to 22 BTM**,
+  the largest saving at 36 moves.
+- **12 Chessboards** (`A840.07`) drops from **69 to 34 BTM**.
 - **Superfliptwist** (`V500.01`) drops from **76 to 42 BTM**.
 - **2 Stars** (`A850.01`) takes exactly half as many moves, **17 instead of 34**.
 - 52 of the 62 Simple Patterns were improved (**83.9%**).
-- For 56 patterns, the personal best and the FTM-focused solution are the same
+- For 97 patterns, the personal best and the FTM-focused solution are the same
   algorithm after whitespace normalisation.
 
 ### Improving algorithms that were already short
 
 Of the 104 published solutions that were **20 BTM or shorter**, 33 were
-improved (31.7%), saving 69 moves across that subset.
+improved (31.7%), saving 70 moves across that subset.
 
 | Pattern | Code | Previous | New | Saving |
 | --- | --- | ---: | ---: | ---: |
@@ -70,6 +73,24 @@ algorithms were only 11 BTM, leaving very little obvious room for improvement.
 The statistics above are calculated from `public/patterns.json`. “Improved”
 means that `new_solution_length` is lower than `old_solution_length`; aggregate
 figures use the BTM lengths stored in those fields.
+
+### How the algorithms were shortened
+
+The Superflip search used a beam of 2²⁷ states and met a five-move reverse
+search after 37 moves. Local optimisation then removed two inner-layer turns
+without increasing the move count.
+
+For the full catalogue, we split inner-layer moves into opposite face turns,
+commuted independent turns, combined powers modulo five and paired compatible
+turns again. We also tested replacements at separated positions, looked up
+equivalent subsequences across rotations, reflections and inverses, and
+joined trajectories with short bridges. The [CayleyPy 4×4×4 write-up by
+zoli801](https://github.com/zoli801/cayley444-46296-solution/blob/main/README_RU.md)
+inspired the bridge and local search passes.
+
+The two metrics are optimised separately. Among equally short BTM solutions
+we prefer fewer inner-layer turns. Each candidate must reproduce the visible
+pattern. These are personal bests with no claim of global optimality.
 
 ## Explore the catalogue
 

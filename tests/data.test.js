@@ -89,3 +89,30 @@ test("personal algorithms reproduce each visible pattern at the stated move coun
     }
   }
 });
+
+test("the raw paths and Twizzle notation agree on the move metrics", () => {
+  for (const p of patterns) {
+    for (const field of ["new_solution", "minimal_ftm_solution"]) {
+      const raw = p["raw_" + field].split(".");
+      const turns = p[field].trim().split(/\s+/).filter(m => !m.includes("v"));
+      const label = p.code + " " + field;
+      assert.equal(raw.length, turns.length, label);
+      const inner = raw.filter(m => m.includes("_")).length;
+      assert.equal(inner, turns.filter(m => m.startsWith("2")).length, label);
+      if (field === "minimal_ftm_solution") assert.equal(inner, 0, label);
+    }
+    assert.ok(p.new_solution_length <= p.minimal_ftm_solution_length, p.code);
+  }
+});
+
+test("Superflip flips every edge in place and leaves the corners solved", async () => {
+  const puzzle = await puzzles.megaminx.kpuzzle();
+  const superflip = patterns.find(p => p.code === "U300.01");
+  const { EDGES, CORNERS, CENTERS } = puzzle.algToTransformation(superflip.new_solution).transformationData;
+  assert.ok(superflip.new_solution_length <= 42);
+  for (const orbit of [EDGES, CORNERS, CENTERS]) {
+    assert.ok(orbit.permutation.every((x, i) => x === i));
+  }
+  assert.deepEqual(EDGES.orientationDelta, Array(30).fill(1));
+  assert.deepEqual(CORNERS.orientationDelta, Array(20).fill(0));
+});
