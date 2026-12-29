@@ -16,46 +16,45 @@ interface, and Alpha Twizzle integration.
 
 | | Result |
 | --- | ---: |
-| Patterns improved | **218 / 334 (65.3%)** |
-| Patterns tied | 76 / 334 (22.8%) |
-| Patterns not improved | 40 / 334 (12.0%) |
-| Total catalogue length | **10,250 → 8,801 BTM** |
-| Net moves saved | **1,449 BTM (14.1%)** |
-| Median saving among improved patterns | **6 BTM** |
-| Average saving among improved patterns | **7.9 BTM** |
+| Patterns improved | **230 / 334 (68.9%)** |
+| Patterns tied | 78 / 334 (23.4%) |
+| Patterns not improved | 26 / 334 (7.8%) |
+| Total catalogue length | **10,250 → 8,200 BTM** |
+| Net moves saved | **2,050 BTM (20.0%)** |
+| Median saving among improved patterns | **7 BTM** |
+| Average saving among improved patterns | **9.5 BTM** |
 
-In other words, almost two out of every three published algorithms were made
-shorter. The improved subset alone accounts for 1,727 saved moves before the
-longer and tied results are included in the catalogue-wide net figure.
+The 230 shorter algorithms save 2,183 moves. The 26 longer algorithms add
+133 moves, bringing the net saving to 2,050 moves across the catalogue.
 
 ### Improvement histogram
 
-Distribution of the **218 improved patterns** by the number of BTM moves saved:
+The table groups the 230 improvements by the number of BTM moves saved.
 
 ```text
 Moves saved   Patterns
- 1–2          ████████████             35
- 3–5          ████████████████████████ 72
- 6–10         ██████████████████       53
-11–20         ██████████████           41
-21+           ██████                   17
+ 1–2          ██████████               29
+ 3–5          ██████████████████       54
+ 6–10         ████████████████████████ 72
+11–20         ████████████████         49
+21+           █████████                26
 ```
 
 ### Highlights
 
-- **4 Propellers** (`N500.03` and `N500.04`) has the largest absolute
-  improvement: **58 → 25 BTM**, saving 33 moves (56.9%).
-- **Superfliptwist** (`V500.01`) drops from **76 → 44 BTM**, saving 32 moves.
-- **4 Stars** (`A850.02`) is exactly half as long: **50 → 25 BTM**.
-- 48 of the 62 Simple Patterns were improved (**77.4%**).
-- For 79 patterns, the personal best and the FTM-focused solution are the same
+- **12 Chessboards** (`A840.07`) drops from **69 to 34 BTM**. It shares the
+  largest saving of 35 moves with **4 Propellers** (`N500.03` and `N500.04`),
+  which drops from **58 to 23 BTM**.
+- **Superfliptwist** (`V500.01`) drops from **76 to 42 BTM**.
+- **2 Stars** (`A850.01`) takes exactly half as many moves, **17 instead of 34**.
+- 52 of the 62 Simple Patterns were improved (**83.9%**).
+- For 56 patterns, the personal best and the FTM-focused solution are the same
   algorithm after whitespace normalisation.
 
 ### Improving algorithms that were already short
 
-The gains are not limited to long algorithms. Of the 104 published solutions
-that were already **20 BTM or shorter**, 30 were improved (28.8%), removing 64
-moves from that improved subset. Some particularly compact examples are:
+Of the 104 published solutions that were **20 BTM or shorter**, 33 were
+improved (31.7%), saving 69 moves across that subset.
 
 | Pattern | Code | Previous | New | Saving |
 | --- | --- | ---: | ---: | ---: |
@@ -155,4 +154,7 @@ npm test
 ```
 
 The tests verify catalogue integrity, Twizzle links, comparison states, and all
-1,002 Megaminx algorithms used by the three solution types.
+1,002 Megaminx algorithms used by the three solution types. They also check
+that both personal algorithms reproduce the published pattern, including
+corner and edge orientations and centre positions. Centre rotations are
+invisible on a standard Megaminx. Whole-puzzle rotations do not count as moves.
