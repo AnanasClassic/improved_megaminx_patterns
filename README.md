@@ -17,15 +17,15 @@ interface, and Alpha Twizzle integration.
 | | Result |
 | --- | ---: |
 | Patterns improved | **232 / 334 (69.5%)** |
-| Patterns tied | 79 / 334 (23.7%) |
-| Patterns not improved | 23 / 334 (6.9%) |
-| Total catalogue length | **10,250 → 8,113 BTM** |
-| Net moves saved | **2,137 BTM (20.8%)** |
+| Patterns tied | 83 / 334 (24.9%) |
+| Patterns longer than the reference | 19 / 334 (5.7%) |
+| Total catalogue length | **10,250 → 8,109 BTM** |
+| Net moves saved | **2,141 BTM (20.9%)** |
 | Median saving among improved patterns | **7 BTM** |
 | Average saving among improved patterns | **9.7 BTM** |
 
-The 232 shorter algorithms save 2,243 moves. The 23 longer algorithms add
-106 moves, bringing the net saving to 2,137 moves across the catalogue.
+The 232 shorter algorithms save 2,243 moves. The 19 longer algorithms add
+102 moves, bringing the net saving to 2,141 moves across the catalogue.
 
 ### Improvement histogram
 
@@ -94,6 +94,13 @@ smaller sample. We ran beam search in both directions on 2,011 distinct
 windows of 15 to 30 turns using a beam width of 8,192. This included all 865
 distinct 24-turn windows after accounting for symmetries and inverses.
 Each replacement was checked on the complete pattern before publication.
+
+For the 23 patterns that still took more moves than the reference, we
+searched 246 of those windows again in both directions with a beam width
+of 262,144. Three overlapping windows of 18 or 20 moves yielded the same
+one-move saving across four patterns. `I720.01` and `I720.02` now take 21
+moves each, and `I760.01` and `I760.02` take 20 each. All four match the
+reference lengths using face turns alone.
 
 The two metrics are optimised separately. Among equally short BTM solutions
 we prefer fewer inner-layer turns. Each candidate must reproduce the visible
