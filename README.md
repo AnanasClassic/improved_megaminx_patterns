@@ -16,25 +16,25 @@ interface, and Alpha Twizzle integration.
 
 | | Result |
 | --- | ---: |
-| Patterns improved | **231 / 334 (69.2%)** |
-| Patterns tied | 80 / 334 (24.0%) |
+| Patterns improved | **232 / 334 (69.5%)** |
+| Patterns tied | 79 / 334 (23.7%) |
 | Patterns not improved | 23 / 334 (6.9%) |
-| Total catalogue length | **10,250 → 8,138 BTM** |
-| Net moves saved | **2,112 BTM (20.6%)** |
+| Total catalogue length | **10,250 → 8,113 BTM** |
+| Net moves saved | **2,137 BTM (20.8%)** |
 | Median saving among improved patterns | **7 BTM** |
-| Average saving among improved patterns | **9.6 BTM** |
+| Average saving among improved patterns | **9.7 BTM** |
 
-The 231 shorter algorithms save 2,218 moves. The 23 longer algorithms add
-106 moves, bringing the net saving to 2,112 moves across the catalogue.
+The 232 shorter algorithms save 2,243 moves. The 23 longer algorithms add
+106 moves, bringing the net saving to 2,137 moves across the catalogue.
 
 ### Improvement histogram
 
-The table groups the 231 improvements by the number of BTM moves saved.
+The table groups the 232 improvements by the number of BTM moves saved.
 
 ```text
 Moves saved   Patterns
- 1–2          █████████                30
- 3–5          ███████████████          49
+ 1–2          █████████                29
+ 3–5          ████████████████         51
  6–10         ████████████████████████ 77
 11–20         ███████████████          47
 21+           █████████                28
@@ -51,7 +51,7 @@ Moves saved   Patterns
 - **Superfliptwist** (`V500.01`) drops from **76 to 42 BTM**.
 - **2 Stars** (`A850.01`) takes exactly half as many moves, **17 instead of 34**.
 - 52 of the 62 Simple Patterns were improved (**83.9%**).
-- For 97 patterns, the personal best and the FTM-focused solution are the same
+- For 95 patterns, the personal best and the FTM-focused solution are the same
   algorithm after whitespace normalisation.
 
 ### Improving algorithms that were already short
@@ -87,6 +87,13 @@ equivalent subsequences across rotations, reflections and inverses, and
 joined trajectories with short bridges. The [CayleyPy 4×4×4 write-up by
 zoli801](https://github.com/zoli801/cayley444-46296-solution/blob/main/README_RU.md)
 inspired the bridge and local search passes.
+
+We also checked longer windows against the catalogue of earlier solutions,
+allowing two extra turns at the ends and checking three extra turns on a
+smaller sample. We ran beam search in both directions on 2,011 distinct
+windows of 15 to 30 turns using a beam width of 8,192. This included all 865
+distinct 24-turn windows after accounting for symmetries and inverses.
+Each replacement was checked on the complete pattern before publication.
 
 The two metrics are optimised separately. Among equally short BTM solutions
 we prefer fewer inner-layer turns. Each candidate must reproduce the visible
