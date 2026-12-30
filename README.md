@@ -43,8 +43,9 @@ Moves saved   Patterns
 ### Highlights
 
 - [**Superflip**](https://ananasclassic.github.io/improved_megaminx_patterns/?pattern=U300.01)
-  (`U300.01`) drops from **49 to 42 BTM**. All 30 edges flip in place and all
-  corners stay solved. The separate face-turn solution uses 47 FTM.
+  (`U300.01`) drops from **49 to 42 BTM**. Two more algorithms solve it in
+  **46 FTM** or **51 QTM**. All three flip every edge in place and leave
+  the corners solved.
 - **4 Propellers** (`N500.03` and `N500.04`) drops from **58 to 22 BTM**,
   the largest saving at 36 moves.
 - **12 Chessboards** (`A840.07`) drops from **69 to 34 BTM**.
@@ -76,9 +77,18 @@ figures use the BTM lengths stored in those fields.
 
 ### How the algorithms were shortened
 
-The Superflip search used a beam of 2²⁷ states and met a five-move reverse
-search after 37 moves. Local optimisation then removed two inner-layer turns
-without increasing the move count.
+We searched for Superflip separately in each metric. In FTM a face turn of
+either 72° or 144° counts as one move. In QTM a 144° turn counts as two
+72° turns. BTM also allows an inner-layer turn as one move.
+
+| Superflip solution | Beam width | Forward moves | Reverse moves |
+| --- | ---: | ---: | ---: |
+| 42 BTM | 2²⁷ | 37 | 5 |
+| 46 FTM | 2²⁸ | 41 | 5 |
+| 51 QTM | 2²⁸ | 45 | 6 |
+
+Local optimisation removed two inner-layer turns from the 42 BTM solution
+without increasing its length.
 
 For the full catalogue, we split inner-layer moves into opposite face turns,
 commuted independent turns, combined powers modulo five and paired compatible
@@ -102,9 +112,9 @@ one-move saving across four patterns. `I720.01` and `I720.02` now take 21
 moves each, and `I760.01` and `I760.02` take 20 each. All four match the
 reference lengths using face turns alone.
 
-The two metrics are optimised separately. Among equally short BTM solutions
-we prefer fewer inner-layer turns. Each candidate must reproduce the visible
-pattern. These are personal bests with no claim of global optimality.
+Among equally short BTM solutions, we prefer fewer inner-layer turns. Each
+candidate must reproduce the visible pattern. These are personal bests with
+no claim of global optimality.
 
 ## Explore the catalogue
 
@@ -166,6 +176,9 @@ Each record includes:
 - a Twizzle-compatible version of the legacy published algorithm used by the
   interactive preview.
 
+Superflip also includes `minimal_qtm_solution`, its raw moves, length and
+Twizzle link. The QTM fields are optional for other patterns.
+
 The website loads this JSON file directly, so the interface and the downloadable
 dataset always describe the same collection. The original input data is kept in
 **[`data/patterns-source.json`](data/patterns-source.json)** for provenance.
@@ -189,7 +202,7 @@ npm test
 ```
 
 The tests verify catalogue integrity, Twizzle links, comparison states, and all
-1,002 Megaminx algorithms used by the three solution types. They also check
-that both personal algorithms reproduce the published pattern, including
-corner and edge orientations and centre positions. Centre rotations are
-invisible on a standard Megaminx. Whole-puzzle rotations do not count as moves.
+1,003 Megaminx algorithms. They also check that each personal algorithm
+reproduces the published pattern, including corner and edge orientations
+and centre positions. Centre rotations are invisible on a standard Megaminx.
+Whole-puzzle rotations do not count as moves.

@@ -4986,10 +4986,17 @@
     "raw_new_solution": "BL.BR'.BL'.F2.U2.F_B2'.D'.DR'.FR'.D.FL.FR'.F_B2'.U2.L.U.DR2.B2'.BL2.F_B2'.DR2'.BL_FR.F_B'.U_D'.BL_FR'.BR_FL'.L_DR'.R_DL'.BL_FR'.R_DL.BL_FR2'.BR_FL.BL_FR.F_B'.L_DR2'.U_D.BL_FR.U_D.L_DR.U_D2'.R_DL'.L_DR",
     "new_solution": "BL' BR BL F2' U2' 2F2' BR BL U BR' R' U 2F2' R2' U' R' D2' B2 BR2' 2F2' BR2 2R' 2BL 2U 2L 2BR' 2R 2BR' 2R 2L' 2BR2 2L 2R' 2L 2BR2' 2U 2F 2R 2F 2BL2 2R' 2F' Uv' BRv'",
     "alpha_twizzle_link": "https://alpha.twizzle.net/edit/?alg=BL%27+BR+BL+F2%27+U2%27+2F2%27+BR+BL+U+BR%27+R%27+U+2F2%27+R2%27+U%27+R%27+D2%27+B2+BR2%27+2F2%27+BR2+2R%27+2BL+2U+2L+2BR%27+2R+2BR%27+2R+2L%27+2BR2+2L+2R%27+2L+2BR2%27+2U+2F+2R+2F+2BL2+2R%27+2F%27+Uv%27+BRv%27&puzzle=megaminx",
-    "minimal_ftm_solution_length": 47,
-    "raw_minimal_ftm_solution": "DR.B.BL.DL.D.DL.B.BL.FL.DL.BL.L.BL.U.BL.DL'.B2'.F.DL2.FR.U.F.U.R.U.BR.U.B.BR.U.DL2.BL.L'.U.R'.BR'.L.U2'.BR2.U2.R2.U2'.R'.F'.BR'.U'.BR'",
-    "minimal_ftm_solution": "DR' B' BL' DL' D' DL' B' BL' FL' DL' BL' L' BL' U' BL' DL B2 F' DL2' FR' U' F' U' R' U' BR' U' B' BR' U' DL2' BL' L U' R BR L' U2 BR2' U2' R2' U2 R F BR U BR",
-    "minimal_ftm_alpha_twizzle_link": "https://alpha.twizzle.net/edit/?alg=DR%27+B%27+BL%27+DL%27+D%27+DL%27+B%27+BL%27+FL%27+DL%27+BL%27+L%27+BL%27+U%27+BL%27+DL+B2+F%27+DL2%27+FR%27+U%27+F%27+U%27+R%27+U%27+BR%27+U%27+B%27+BR%27+U%27+DL2%27+BL%27+L+U%27+R+BR+L%27+U2+BR2%27+U2%27+R2%27+U2+R+F+BR+U+BR&puzzle=megaminx"
+    "minimal_ftm_solution_length": 46,
+    "raw_minimal_ftm_solution": "B'.DL.L.DR2'.B2'.BL'.B2.D'.BL'.B.BL.B'.DL.F.BL.DL2'.L.U.L.DL.FL.B.BL.D2'.FL'.D2'.B.D'.BR.L2'.DL'.B.DL2.D.DR.R.DR.FR.B.DL2'.DR.B.DL.D.DL.FL",
+    "minimal_ftm_solution": "B DL' L' DR2 B2 BL B2' D BL B' BL' B DL' F' BL' DL2 L' U' L' DL' FL' B' BL' D2 FL D2 B' D BR' L2 DL B' DL2' D' DR' R' DR' FR' B' DL2 DR' B' DL' D' DL' FL'",
+    "minimal_ftm_alpha_twizzle_link": "https://alpha.twizzle.net/edit/?alg=B+DL%27+L%27+DR2+B2+BL+B2%27+D+BL+B%27+BL%27+B+DL%27+F%27+BL%27+DL2+L%27+U%27+L%27+DL%27+FL%27+B%27+BL%27+D2+FL+D2+B%27+D+BR%27+L2+DL+B%27+DL2%27+D%27+DR%27+R%27+DR%27+FR%27+B%27+DL2+DR%27+B%27+DL%27+D%27+DL%27+FL%27&puzzle=megaminx",
+    "new_solution_date": "29 December 2026",
+    "minimal_ftm_solution_date": "30 December 2026",
+    "minimal_qtm_solution_length": 51,
+    "raw_minimal_qtm_solution": "FL'.DR'.B'.L.DL.B.BR.U.BL.L.DL'.D.DL.D'.B.FL'.FL'.BL.L'.FL'.FR'.U'.FL.FL.DL.FL.D.FL.FR.DR.F.FL'.F'.FL.L'.R.DR.BL'.FL.D.FL.DL'.FR.FL.F.FL.L.FL.DL.D'.U",
+    "minimal_qtm_solution": "FL DR B L' DL' B' BR' U' BL' L' DL D' DL' D B' FL FL BL' L FL FR U FL' FL' DL' FL' D' FL' FR' DR' F' FL F FL' L R' DR' BL FL' D' FL' DL FR' FL' F' FL' L' FL' DL' D U'",
+    "minimal_qtm_alpha_twizzle_link": "https://alpha.twizzle.net/edit/?alg=FL+DR+B+L%27+DL%27+B%27+BR%27+U%27+BL%27+L%27+DL+D%27+DL%27+D+B%27+FL+FL+BL%27+L+FL+FR+U+FL%27+FL%27+DL%27+FL%27+D%27+FL%27+FR%27+DR%27+F%27+FL+F+FL%27+L+R%27+DR%27+BL+FL%27+D%27+FL%27+DL+FR%27+FL%27+F%27+FL%27+L%27+FL%27+DL%27+D+U%27&puzzle=megaminx",
+    "minimal_qtm_solution_date": "30 December 2026"
   },
   {
     "name": "10 Corner Swaps (Adjacent)",

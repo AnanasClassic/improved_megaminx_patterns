@@ -75,16 +75,23 @@ test("personal algorithms reproduce each visible pattern at the stated move coun
 
   for (const pattern of patterns) {
     const expected = visibleState(pattern.old_twizzle_solution);
-    for (const [field, linkField] of [
+    const solutions = [
       ["new_solution", "alpha_twizzle_link"],
       ["minimal_ftm_solution", "minimal_ftm_alpha_twizzle_link"]
-    ]) {
+    ];
+    if (pattern.minimal_qtm_solution) {
+      solutions.push(["minimal_qtm_solution", "minimal_qtm_alpha_twizzle_link"]);
+    }
+    for (const [field, linkField] of solutions) {
       const algorithm = pattern[field];
       const label = pattern.code + " " + field;
       assert.deepEqual(visibleState(algorithm), expected, label);
       const moves = algorithm.trim().split(/\s+/).filter(move => !move.includes("v"));
       assert.equal(moves.length, pattern[field + "_length"], label);
-      const editorAlg = new URL(pattern[linkField]).searchParams.get("alg");
+      const link = new URL(pattern[linkField]);
+      assert.equal(link.origin, "https://alpha.twizzle.net", label);
+      assert.equal(link.searchParams.get("puzzle"), "megaminx", label);
+      const editorAlg = link.searchParams.get("alg");
       assert.equal(editorAlg.trim().replace(/\s+/g, " "), algorithm.trim().replace(/\s+/g, " "), label);
     }
   }
@@ -110,6 +117,14 @@ test("Superflip flips every edge in place and leaves the corners solved", async 
   const superflip = patterns.find(p => p.code === "U300.01");
   const { EDGES, CORNERS, CENTERS } = puzzle.algToTransformation(superflip.new_solution).transformationData;
   assert.ok(superflip.new_solution_length <= 42);
+  assert.ok(superflip.minimal_ftm_solution_length <= 46);
+  assert.ok(superflip.minimal_qtm_solution_length <= 51);
+  const singleTurns = superflip.minimal_qtm_solution.split(/\s+/);
+  assert.ok(singleTurns.every(move => /^(U|D|L|R|F|B|BL|BR|FL|FR|DL|DR)'?$/.test(move)));
+  assert.deepEqual(
+    superflip.raw_minimal_qtm_solution.split("."),
+    singleTurns.map(move => move.endsWith("'") ? move.slice(0, -1) : move + "'")
+  );
   for (const orbit of [EDGES, CORNERS, CENTERS]) {
     assert.ok(orbit.permutation.every((x, i) => x === i));
   }

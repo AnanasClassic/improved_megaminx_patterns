@@ -44,7 +44,9 @@ const state = {
   query: ""
 };
 
-const PERSONAL_SOLUTION_META = "Vladislav Kuznetsov · 12 July 2026";
+function personalSolutionMeta(date = "12 July 2026") {
+  return `Vladislav Kuznetsov · ${date}`;
+}
 
 function createElement(tag, className, text) {
   const element = document.createElement(tag);
@@ -267,7 +269,7 @@ function renderSolutions(pattern) {
         label: "My best · Best FTM",
         length,
         algorithm: pattern.new_solution,
-        meta: PERSONAL_SOLUTION_META,
+        meta: personalSolutionMeta(pattern.new_solution_date),
         link: twizzleLink(pattern.new_solution, pattern.alpha_twizzle_link),
         variant: "personal"
       })
@@ -278,7 +280,7 @@ function renderSolutions(pattern) {
         label: "My best",
         length: `${pattern.new_solution_length} BTM`,
         algorithm: pattern.new_solution,
-        meta: PERSONAL_SOLUTION_META,
+        meta: personalSolutionMeta(pattern.new_solution_date),
         link: twizzleLink(pattern.new_solution, pattern.alpha_twizzle_link),
         variant: "personal"
       }),
@@ -286,9 +288,22 @@ function renderSolutions(pattern) {
         label: "My best FTM",
         length: `${pattern.minimal_ftm_solution_length} FTM`,
         algorithm: pattern.minimal_ftm_solution,
-        meta: PERSONAL_SOLUTION_META,
+        meta: personalSolutionMeta(pattern.minimal_ftm_solution_date),
         link: twizzleLink(pattern.minimal_ftm_solution, pattern.minimal_ftm_alpha_twizzle_link),
         variant: "ftm"
+      })
+    );
+  }
+
+  if (pattern.minimal_qtm_solution) {
+    fragment.append(
+      solutionBlock({
+        label: "My best QTM",
+        length: `${pattern.minimal_qtm_solution_length} QTM`,
+        algorithm: pattern.minimal_qtm_solution,
+        meta: personalSolutionMeta(pattern.minimal_qtm_solution_date),
+        link: twizzleLink(pattern.minimal_qtm_solution, pattern.minimal_qtm_alpha_twizzle_link),
+        variant: "qtm"
       })
     );
   }
